@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">        
+
+<head>
+    <meta charset="UTF-8">
+    <title>Formulario con Validación </title>
+</head>
+<body>
+<h2>Formulario de Registro</h2>
+<form id="registroForm">
+    <label for="nombre">Nombre:</label><br>
+    <input type="text" id="nombre" name="nombre" required><br><br>      
+    <label for="email">Correo Electrónico:</label><br>
+    <input type="email" id="email" name="email" required><br><br>      
+    <label for="password">Contraseña:</label><br>
+    <input type="password" id="password" name="password" required><br><br>      
+    <input type="submit" value="Registrar">
+</form>
+<script>
+    document.getElementById('registroForm').addEventListener('submit', function(event) {
+        event.preventDefault(); // Evita el envío del formulario
+
+        // Validación personalizada
+        const nombre = document.getElementById('nombre').value;
+        const email = document.getElementById('email').value;
+        const password = document.getElementById('password').value;
+
+        if (nombre.length < 3) {
+            alert('El nombre debe tener al menos 3 caracteres.');
+            return;
+        }
+
+        if (!email.includes('@')) {
+            alert('El correo electrónico debe ser válido.');
+            return;
+        }
+
+        if (password.length < 6) {
+            alert('La contraseña debe tener al menos 6 caracteres.');
+            return;
+        }
+
+        // Si la validación es exitosa, se puede enviar el formulario
+        alert('Registro exitoso!');
+    });
+</script>
+</body> 
+</html>
